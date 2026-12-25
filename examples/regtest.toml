@@ -1,0 +1,9 @@
+# Bitcoin Core must be running in regtest. These coins have no real value.
+mode = "core"
+chain = "regtest"
+workers = 1
+port = 8787
+rpc_url = "http://127.0.0.1:18443"
+rpc_cookie = 'C:\Users\YOUR_USERNAME\AppData\Local\Bitcoin\regtest\.cookie'
+payout_address = "REPLACE_WITH_YOUR_OWN_REGTEST_RECEIVING_ADDRESS"
+refresh_seconds = 5

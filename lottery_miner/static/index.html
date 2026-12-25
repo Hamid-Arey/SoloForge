@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Solo Forge — a local Bitcoin solo-mining workspace.">
+  <title>Solo Forge · Mining workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23f5a45d'/%3E%3Cpath d='M11 13h18v5H17v4h9v5H11z' fill='%23121519'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#overview" aria-label="Solo Forge home">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 5h18v5H11v4h9v5H11v4H5z"/></svg></span>
+        <span>solo<span class="brand-light">forge</span><small>MINING WORKSPACE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-item selected" href="#overview" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+        <a class="nav-item" href="#job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>Current block</a>
+        <a class="nav-item" href="#activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Activity</a>
+        <a class="nav-item" href="#extend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg>Your canvas</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-mark"><span class="small-dot"></span> LOCAL WORKSPACE</div>
+        <p>Your machine. Your node.<br>Your next idea.</p>
+        <div class="version" id="version">Solo Forge</div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-label">Connecting locally</span></div>
+      </header>
+
+      <main id="main">
+        <section id="overview" class="overview" aria-labelledby="page-title">
+          <div class="heading-row">
+            <div><div class="eyebrow">BITCOIN SOLO MINING</div><h1 id="page-title">A little work. A world of possibility.</h1><p class="intro">Your mining workspace, one hash at a time.</p></div>
+            <div class="mode-pill" id="mode-pill">CONNECTING</div>
+          </div>
+
+          <div id="connection-error" class="alert error" role="alert" hidden></div>
+          <div id="mining-error" class="alert error" role="alert" hidden></div>
+
+          <div class="mode-notice" id="mode-notice"><span class="notice-icon" aria-hidden="true">i</span><p id="mode-description">Waiting for the local application. Mining starts only when you press Start mining.</p></div>
+
+          <section class="mining-hero" aria-label="Mining controls">
+            <div class="hero-main">
+              <div class="eyebrow muted">CURRENT HASHRATE <span class="live-indicator" id="live-indicator" hidden>LIVE</span></div>
+              <div class="hero-value"><span id="hashrate-value">—</span><span id="hashrate-unit">H/s</span></div>
+              <div class="engine-state"><span class="status-dot" id="engine-dot"></span><span id="engine-state">Waiting for connection</span><span class="state-divider">/</span><span id="worker-count">— workers</span></div>
+            </div>
+            <div class="hero-controls">
+              <div class="button-row">
+                <button id="start-button" class="button button-primary" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 4 9 6-9 6z"/></svg><span>Start mining</span></button>
+                <button id="stop-button" class="button button-secondary" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1"/></svg><span>Stop</span></button>
+              </div>
+              <p>Continuous work. No scheduled lottery draw.</p>
+              <p class="control-feedback" id="control-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <div class="metric-grid" aria-label="Session statistics">
+            <article class="metric-card"><div class="metric-heading">TOTAL HASHES <span aria-hidden="true">#</span></div><div class="metric-value" id="total-hashes">—</div><div class="metric-caption">Computed this session</div></article>
+            <article class="metric-card"><div class="metric-heading" id="accepted-label">ACCEPTED BLOCKS <span aria-hidden="true">↗</span></div><div class="metric-value" id="accepted-blocks">—</div><div class="metric-caption" id="accepted-caption">Waiting for network mode</div></article>
+            <article class="metric-card"><div class="metric-heading">SESSION UPTIME <span aria-hidden="true">◷</span></div><div class="metric-value" id="uptime">—</div><div class="metric-caption">Time spent running</div></article>
+            <article class="metric-card"><div class="metric-heading">10-MINUTE CHANCE <span aria-hidden="true">◎</span></div><div class="metric-value chance-value" id="chance">—</div><div class="metric-caption" id="chance-caption">Estimated from hashrate and target</div></article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel chart-panel" aria-labelledby="chart-title">
+              <div class="panel-header"><div><h2 id="chart-title">Hashrate activity</h2><p>Measured work from your CPU workers</p></div><span class="subtle-tag">RECENT HISTORY</span></div>
+              <div class="chart-meta"><span class="chart-key"><i></i> Hashrate</span><span id="chart-range">Waiting for samples</span></div>
+              <div class="chart-wrap">
+                <svg class="hashrate-chart" id="hashrate-chart" viewBox="0 0 680 200" role="img" aria-labelledby="chart-svg-title chart-svg-desc" preserveAspectRatio="none"><title id="chart-svg-title">Recent hashrate</title><desc id="chart-svg-desc">No measured samples yet.</desc><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5a45d" stop-opacity=".18"/><stop offset="100%" stop-color="#f5a45d" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><path d="M0 15H680M0 65H680M0 115H680M0 165H680"/></g><path id="chart-area" fill="url(#chart-fill)"/><path id="chart-line" class="chart-line"/></svg>
+                <div class="chart-empty" id="chart-empty">Your next session starts here.</div>
+              </div>
+              <div class="chart-labels"><span id="chart-start">Session start</span><span>Now</span></div>
+            </section>
+
+            <section class="panel visual-panel" id="extend" aria-labelledby="visual-title">
+              <div class="panel-header"><div><h2 id="visual-title">Your mining canvas</h2><p>A space for whatever you build next</p></div><span class="extension-tag">EXTENSIBLE</span></div>
+              <div id="visualization" class="visualization"></div>
+              <div class="visual-footer"><span class="code-mark" aria-hidden="true">&lt;/&gt;</span><span>Make it yours in <code>static/visualization.js</code></span></div>
+            </section>
+          </div>
+
+          <div class="detail-grid">
+            <section class="panel block-panel" id="job" aria-labelledby="job-title">
+              <div class="panel-header"><div><h2 id="job-title">Current block</h2><p>The candidate your workers are hashing</p></div><span class="subtle-tag" id="chain-label">—</span></div>
+              <dl class="job-details">
+                <div><dt>Candidate height</dt><dd id="height">—</dd></div>
+                <div><dt>Best hash this session</dt><dd class="mono hash-value" id="best-hash">—</dd></div>
+                <div><dt>Latest sampled hash</dt><dd class="mono hash-value" id="last-hash">—</dd></div>
+                <div><dt>Target</dt><dd class="mono hash-value" id="target">—</dd></div>
+                <div><dt>Payout address</dt><dd class="mono hash-value" id="payout-address">—</dd></div>
+              </dl>
+              <div class="submission-counts"><span>Rejected <strong id="rejected-blocks">—</strong></span><span>Stale <strong id="stale-blocks">—</strong></span><span>Solutions found <strong id="found-blocks">—</strong></span></div>
+            </section>
+
+            <section class="panel activity-panel" id="activity" aria-labelledby="activity-title">
+              <div class="panel-header"><div><h2 id="activity-title">Activity</h2><p>Events from your local mining engine</p></div><span class="subtle-tag" id="event-count">0 EVENTS</span></div>
+              <ol class="activity-list" id="activity-list"><li class="empty-activity">Your mining activity will appear here.</li></ol>
+            </section>
+          </div>
+
+          <aside class="mining-note"><span class="notice-icon" aria-hidden="true">i</span><p><strong>A chance with every hash.</strong> Bitcoin blocks arrive about every 10 minutes on average across the entire network. Your miner works continuously; the clock does not improve your next guess. CPU mining has an extremely small chance of finding a mainnet block. The chance shown assumes a constant hashrate and target; it is not a reward promise.</p></aside>
+        </section>
+        <footer class="page-footer"><span>SOLO FORGE <span class="footer-divider">/</span> Built to be built upon.</span><span id="footer-mode">LOCAL APPLICATION</span></footer>
+      </main>
+    </div>
+  </div>
+  <noscript><div class="noscript">This dashboard needs JavaScript. Enable it to view status and control mining.</div></noscript>
+</body>
+</html>

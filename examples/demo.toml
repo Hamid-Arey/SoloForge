@@ -1,0 +1,5 @@
+# Real SHA-256 work at an artificial target; no Bitcoin network or rewards.
+mode = "demo"
+workers = 1
+port = 8787
+batch_size = 4096

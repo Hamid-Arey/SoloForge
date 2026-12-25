@@ -1,0 +1,14 @@
+# Replace BOTH placeholders before starting. This uses your local Core node.
+mode = "core"
+chain = "main"
+workers = 1
+port = 8787
+rpc_url = "http://127.0.0.1:8332"
+# TOML single quotes preserve Windows backslashes. Use Core's actual data path.
+rpc_cookie = 'C:\Users\YOUR_USERNAME\AppData\Local\Bitcoin\.cookie'
+payout_address = "REPLACE_WITH_YOUR_OWN_MAINNET_RECEIVING_ADDRESS"
+refresh_seconds = 5
+rpc_timeout = 10
+# Alternative authentication: remove rpc_cookie, then uncomment these.
+# rpc_user = "your-rpcauth-user"
+# rpc_password_env = "BITCOIN_RPC_PASSWORD"
